@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <style>
+        body{font-family:Arial;
+            background:#f2f5fa;
+            text-align:center;padding:40px}
+        .container{background:white;
+            padding:30px;
+            border-radius:10px;
+            width:300px;margin:auto}
+        input{width:90%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px}
+        button{background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border:0;
+            border-radius:5px;
+            cursor:pointer}
+        .error{color:red}
+        .success{color:green}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Student Login</h2>
+        {% if message %}
+            <p class="success">{{ message }}</p>
+        {% endif %}
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form action="/login" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="email" name="email" placeholder="Enter email" required>
+            <input type="password" name="password" placeholder="Enter password" required>
+        <button type="submit">Login</button>
+        </form>
+    <p>New student? <a href="/register">Register</a></p>
+    </div>
+</body>
+</html>
